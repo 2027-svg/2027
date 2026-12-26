@@ -1,0 +1,145 @@
+ <!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>عام سعيد يا أميرة ميرالي</title>
+<meta name="claude:search" content="موقع تهنئة برأس السنة 2027 للأميرة ميرالي. فيه معايدات ومفاجأة هدية وأمنيات للشهور ومرطبان حب وعد تنازلي لمنتصف الليل وألعاب نارية عند لمس السماء وأمنيات تُفتح بالضغط ورسالة تهنئة.">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;color-scheme:dark;--night:#1b1140;--deep:#2c1a5c;--pearl:#fbf3ff;--gold:#f4cd74;--rose:#ff9ac4;
+padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);background:var(--night)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--night);color:var(--pearl);font-family:Tajawal,Tahoma,sans-serif;line-height:1.9;text-align:center}
+h1,h2{font-family:'Aref Ruqaa','Traditional Arabic',serif;line-height:1.5;margin:0}
+#sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+header{min-height:92vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;
+background:radial-gradient(circle at 50% 115%,#7a3b8f,var(--deep) 45%,var(--night) 75%)}
+header svg{width:130px;fill:var(--gold)}
+h1{font-size:clamp(2.6rem,11vw,6rem);color:var(--gold)}
+header p{font-size:1.25rem;max-width:30ch;margin:8px 0 28px}
+button{font:700 1.05rem Tajawal,Tahoma,sans-serif;cursor:pointer;border:0;border-radius:999px;padding:12px 28px;background:var(--gold);color:var(--night)}
+button:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+section{padding:64px 20px;max-width:720px;margin:auto}
+h2{font-size:2.2rem;margin-bottom:24px}
+#count{display:flex;justify-content:center;gap:clamp(12px,5vw,40px)}
+#count b{display:block;font-size:clamp(2.2rem,9vw,3.8rem);color:var(--rose);font-variant-numeric:tabular-nums}
+.wish{display:block;width:100%;margin:12px 0;border-radius:18px;background:var(--deep);color:var(--pearl);border:1px solid #f4cd7466;font-weight:500}
+.wish[aria-expanded=true]{background:var(--pearl);color:var(--night)}
+.letter{font-size:1.3rem;border-block:1px solid #f4cd7466;padding:28px 0}
+footer{padding:20px 20px 48px;color:var(--gold)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:3;display:flex;gap:18px;overflow-x:auto;padding:10px 16px;background:var(--night);white-space:nowrap}
+nav a{color:var(--gold);text-decoration:none;margin:auto}
+section{scroll-margin-top:56px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.card{border-radius:18px;background:var(--deep);color:var(--pearl);border:1px solid #f4cd7466;padding:18px;font-weight:500}
+.card i{display:block;font-style:normal;font-size:2.6rem}
+.panel{background:var(--pearl);color:var(--night);border-radius:24px 24px 6px 6px;padding:22px;margin-top:18px;min-height:90px}
+.months{text-align:right;list-style:none;padding:0}
+.months li{border-bottom:1px solid #f4cd7444;padding:10px 0}
+.months b{color:var(--rose);margin-left:10px}
+textarea{width:100%;min-height:90px;border-radius:16px;padding:14px;font:1.05rem Tajawal,sans-serif;margin-bottom:12px}
+#stars{list-style:none;padding:0}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<nav><a href="#greet">المعايدات</a><a href="#gifts">هديتكِ</a><a href="#year">شهور السنة</a><a href="#jar">مرطبان الحب</a><a href="#mine">أمنيتكِ</a><a href="#letter">الرسالة</a></nav>
+<header>
+  <svg viewBox="0 0 120 70" aria-hidden="true"><path d="M10 60 4 18l30 22L60 6l26 34 30-22-6 42z"/><circle cx="4" cy="14" r="4"/><circle cx="60" cy="5" r="5"/><circle cx="116" cy="14" r="4"/></svg>
+  <h1>الأميرة ميرالي</h1>
+  <p>كل عام وأنتِ النور الذي يُزيّن أيامنا. أهلاً 2027!</p>
+  <button id="boom">أطلقي الألعاب النارية</button>
+</header>
+<main>
+<section>
+  <h2 id="ct">باقي على السنة الجديدة</h2>
+  <div id="count"><div><b id="d">0</b>يوم</div><div><b id="h">0</b>ساعة</div><div><b id="m">0</b>دقيقة</div><div><b id="s">0</b>ثانية</div></div>
+</section>
+<section>
+  <h2>أمنياتكِ للعام الجديد</h2>
+  <div id="wishes"></div>
+</section>
+<section id="greet">
+  <h2>معايدات لأجلكِ</h2>
+  <div class="panel" aria-live="polite" id="gtext">كل عام وأنتِ بخير يا ميرالي، وكل أيامكِ أعياد.</div>
+  <p><button id="gnext">معايدة أخرى</button></p>
+</section>
+<section id="gifts">
+  <h2>تردين هدية ؟ اني هدية هذه السنة 😂</h2>
+</section>
+<section id="year">
+  <h2>اثنا عشر شهراً من الأمنيات</h2>
+  <ul class="months" id="months"></ul>
+</section>
+<section id="jar">
+  <h2>مرطبان الحب</h2>
+  <p>في كل ضغطة سبب يجعلكِ مميزة.</p>
+  <button id="pick">اسحبي ورقة</button>
+  <div class="panel" id="paper" aria-live="polite">المرطبان مليء لأجلكِ.</div>
+</section>
+<section id="mine">
+  <h2>اكتبي أمنيتكِ للنجوم</h2>
+  <textarea id="wtext" aria-label="أمنيتكِ" placeholder="أتمنى في 2027 أن..."></textarea>
+  <button id="send">أرسليها إلى السماء</button>
+  <ul id="stars"></ul>
+</section>
+<section id="letter">
+  <h2>رسالة إلى أميرتنا</h2>
+  <p class="letter">عزيزتي ميرالي، مع أول دقيقة من العام الجديد نتمنى لكِ قلباً مطمئناً، وضحكةً لا تغيب، وأحلاماً تتحقق واحداً بعد الآخر. ابقي كما أنتِ، أميرةً بلطفكِ قبل تاجكِ.</p>
+  <p class="letter">وإن مرّ يوم صعب، فتذكّري أن هناك من يفرح لفرحكِ، ويفخر بكِ في كل خطوة، ويتمنى لكِ الخير دائماً.</p>
+</section>
+</main>
+<footer>جميع ما موجود هنا صنع بكل حب لأجل الاميرة ميرالي<br>من احمد العبيدي</footer>
+<script>
+// عدّلي الأمنيات من هنا
+const wishes=['السعادة','الصحة','النجاح','المحبة'];
+const texts=['أن يبدأ كل صباح لكِ بابتسامة.','أن تبقي بخير وعافية طوال العام.','أن تصلي إلى كل ما تحلمين به.','أن تجدي حولكِ دائماً من يحبكِ.'];
+const box=document.getElementById('wishes');
+wishes.forEach((w,i)=>{
+  const b=document.createElement('button');b.className='wish';
+  const closed='أمنية '+w+' (اضغطي لفتحها)';
+  b.textContent=closed;b.setAttribute('aria-expanded','false');
+  b.onclick=()=>{const open=b.getAttribute('aria-expanded')==='false';b.setAttribute('aria-expanded',open);b.textContent=open?texts[i]:closed;if(open)burst(innerWidth/2,innerHeight/3)};
+  box.appendChild(b);
+});
+const c=document.getElementById('sky'),x=c.getContext('2d');let parts=[],running=false;
+function size(){c.width=innerWidth;c.height=innerHeight}size();addEventListener('resize',size);
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function burst(px,py){
+  if(calm)return;
+  const col=['#f4cd74','#ff9ac4','#9ee7ff','#fbf3ff'][Math.random()*4|0];
+  for(let i=0;i<70;i++){const a=Math.random()*6.283,v=Math.random()*5+1;parts.push({x:px,y:py,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,col})}
+  if(!running){running=true;draw()}
+}
+function draw(){
+  x.clearRect(0,0,c.width,c.height);
+  parts=parts.filter(p=>p.l>0);
+  for(const p of parts){p.x+=p.vx;p.y+=p.vy;p.vy+=.05;p.vx*=.98;p.l-=.013;x.globalAlpha=Math.max(p.l,0);x.fillStyle=p.col;x.beginPath();x.arc(p.x,p.y,2.5,0,7);x.fill()}
+  if(parts.length)requestAnimationFrame(draw);else running=false;
+}
+function show(n=6){for(let i=0;i<n;i++)setTimeout(()=>burst(Math.random()*innerWidth,Math.random()*innerHeight*.6+40),i*260)}
+document.getElementById('boom').onclick=()=>show();
+addEventListener('pointerdown',e=>{if(!e.target.closest('button'))burst(e.clientX,e.clientY)});
+const target=new Date(2027,0,1).getTime();let done=false;
+function tick(){
+  let t=Math.max(0,Math.floor((target-Date.now())/1000));
+  d.textContent=Math.floor(t/86400);h.textContent=Math.floor(t/3600)%24;m.textContent=Math.floor(t/60)%60;s.textContent=t%60;
+  if(!t&&!done){done=true;ct.textContent='عام 2027 سعيد يا ميرالي!';document.getElementById('count').hidden=true;show(12)}
+}
+const d=document.getElementById('d'),h=document.getElementById('h'),m=document.getElementById('m'),s=document.getElementById('s'),ct=document.getElementById('ct');
+tick();setInterval(tick,1000);show(3);
+
+const $=id=>document.getElementById(id);
+const greets=['عام جديد سعيد يا أميرتنا، جعل الله أيامكِ كلها فرحاً.','مع دقات منتصف الليل نهديكِ دعوة صادقة: أن يحفظكِ الله ويسعد قلبكِ.','2027 محظوظة لأنكِ فيها.','كل عام وضحكتكِ أجمل صوت في البيت.','أتمنى لكِ سنة خفيفة على قلبكِ، غنية بالمفاجآت الحلوة.','يا ميرالي، لكِ من الورد أجمله ومن الأيام أسعدها.','عسى أن يكون هذا العام بداية لكل ما تمنيتِه.'];
+let g=0;$('gnext').onclick=()=>{g=(g+1)%greets.length;$('gtext').textContent=greets[g];burst(innerWidth/2,innerHeight/3)};
+const months=['بداية مشرقة ودفء في القلب','محبة تحيط بكِ من كل جانب','ربيع يزهر معه حلم جديد','ضحكات كثيرة ومفاجآت','مهارة جديدة تتقنينها','نجاح تفرحين به','رحلة ممتعة لا تُنسى','وقت للراحة واللعب','انطلاقة واثقة','صداقات صادقة','امتنان لكل شيء جميل','ختام سعيد وذكريات ثمينة'];
+['كانون الثاني','شباط','آذار','نيسان','أيار','حزيران','تموز','آب','أيلول','تشرين الأول','تشرين الثاني','كانون الأول'].forEach((n,i)=>{const li=document.createElement('li');li.innerHTML='<b>'+n+'</b>'+months[i];$('months').appendChild(li)});
+const reasons=['قلبكِ طيب.','ابتسامتكِ تغيّر المزاج.','فضولكِ جميل.','تحاولين حتى لو كان الأمر صعباً.','كلامكِ لطيف.','وجودكِ يملأ المكان دفئاً.','خيالكِ واسع.','تستحقين كل الخير.'];
+let last=-1;$('pick').onclick=()=>{let i;do{i=Math.random()*reasons.length|0}while(i===last);last=i;$('paper').textContent=reasons[i]};
+let saved=[];try{saved=JSON.parse(localStorage.getItem('mw'))||[]}catch(e){}
+const add=t=>{const li=document.createElement('li');li.textContent='⭐ '+t;$('stars').appendChild(li)};saved.forEach(add);
+$('send').onclick=()=>{const t=$('wtext').value.trim();if(!t){$('wtext').focus();return}add(t);saved.push(t);try{localStorage.setItem('mw',JSON.stringify(saved))}catch(e){}$('wtext').value='';show(5)};
+</script>
+</body>
+</html>
